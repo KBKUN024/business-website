@@ -1,0 +1,490 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh-hans">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ blog.title }} - 博客详情</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/icofont.css' %}">
+    <link rel="stylesheet" href="{% static 'css/animate.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/hover-min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/owl.carousel.css' %}">
+    <link rel="stylesheet" href="{% static 'css/custom/style.css' %}">
+    
+    <style>
+        /* 自定义样式 */
+        .blog-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 120px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .blog-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.3);
+            z-index: 1;
+        }
+        
+        .blog-header .container {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .blog-meta {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: -40px auto 40px;
+            max-width: 600px;
+            position: relative;
+            z-index: 3;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .blog-content {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #333;
+        }
+        
+        .blog-content h1, .blog-content h2, .blog-content h3 {
+            color: #2c3e50;
+            margin: 30px 0 20px;
+        }
+        
+        .blog-content img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin: 20px 0;
+        }
+        
+        .sidebar-widget {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar-widget:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+        
+        .widget-title {
+            color: #2c3e50;
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .widget-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 2px;
+        }
+        
+        .related-post {
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+            transition: all 0.3s ease;
+        }
+        
+        .related-post:hover {
+            background: #f8f9fa;
+            padding-left: 10px;
+        }
+        
+        .related-post:last-child {
+            border-bottom: none;
+        }
+        
+        .comment-section {
+            background: #f8f9fa;
+            padding: 50px 0;
+            margin-top: 50px;
+        }
+        
+        .comment-form {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+        }
+        
+        .form-control {
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 15px 20px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        .floating-elements {
+            position: fixed;
+            top: 50%;
+            right: 30px;
+            transform: translateY(-50%);
+            z-index: 1000;
+        }
+        
+        .floating-btn {
+            display: block;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            line-height: 50px;
+            border-radius: 50%;
+            margin-bottom: 10px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .floating-btn:hover {
+            transform: scale(1.1);
+            color: white;
+            text-decoration: none;
+        }
+        
+        .navbar {
+            background: rgba(255,255,255,0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+        
+        @media (max-width: 768px) {
+            .blog-header {
+                padding: 80px 0 60px;
+            }
+            
+            .floating-elements {
+                display: none;
+            }
+            
+            .sidebar-widget {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 页面加载动画 -->
+    <div id="page-loader" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #667eea; z-index: 9999; display: flex; align-items: center; justify-content: center;">
+        <div class="spinner-border text-light" role="status" style="width: 3rem; height: 3rem;">
+            <span class="sr-only">Loading...</span>
+        </div>
+    </div>
+
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <img src="{% static 'images/logo.png' %}" alt="Logo" height="40">
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/blog">博客</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">关于</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">联系</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 博客头部 -->
+    <section class="blog-header">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h1 class="display-4 font-weight-bold animated fadeInUp">{{ blog.title }}</h1>
+                    <p class="lead animated fadeInUp" style="animation-delay: 0.2s;">{{ blog.excerpt }}</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 博客元信息 -->
+    <div class="container">
+        <div class="blog-meta animated fadeInUp" style="animation-delay: 0.4s;">
+            <div class="row text-center">
+                <div class="col-md-3 col-6">
+                    <i class="icofont-calendar text-primary"></i>
+                    <p class="mb-0"><small>{{ blog.published_date|date:"Y年m月d日" }}</small></p>
+                </div>
+                <div class="col-md-3 col-6">
+                    <i class="icofont-user text-primary"></i>
+                    <p class="mb-0"><small>{{ blog.author }}</small></p>
+                </div>
+                <div class="col-md-3 col-6">
+                    <i class="icofont-eye text-primary"></i>
+                    <p class="mb-0"><small>{{ blog.views }} 阅读</small></p>
+                </div>
+                <div class="col-md-3 col-6">
+                    <i class="icofont-tag text-primary"></i>
+                    <p class="mb-0"><small>{{ blog.category }}</small></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主要内容区域 -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <!-- 博客内容 -->
+                <div class="col-lg-8">
+                    <article class="blog-content animated fadeInLeft">
+                        {% if blog.featured_image %}
+                        <img src="{{ blog.featured_image.url }}" alt="{{ blog.title }}" class="img-fluid mb-4">
+                        {% endif %}
+                        
+                        <div class="content">
+                            {{ blog.content|safe }}
+                        </div>
+                        
+                        <!-- 标签 -->
+                        {% if blog_tags %}
+                        <div class="tags mt-5 pt-4 border-top">
+                            <h5>标签:</h5>
+                            {% for tag in blog_tags %}
+                            <span class="badge badge-primary mr-2 p-2">{{ tag.name }}</span>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                        
+                        <!-- 分享按钮 -->
+                        <div class="share-buttons mt-4 text-center">
+                            <h5 class="mb-3">分享这篇文章</h5>
+                            <a href="#" class="btn btn-outline-primary btn-sm mr-2 hvr-bounce-to-top">
+                                <i class="icofont-brand-facebook"></i> Facebook
+                            </a>
+                            <a href="#" class="btn btn-outline-info btn-sm mr-2 hvr-bounce-to-top">
+                                <i class="icofont-brand-twitter"></i> Twitter
+                            </a>
+                            <a href="#" class="btn btn-outline-success btn-sm mr-2 hvr-bounce-to-top">
+                                <i class="icofont-brand-whatsapp"></i> WhatsApp
+                            </a>
+                        </div>
+                    </article>
+                </div>
+                
+                <!-- 侧边栏 -->
+                <div class="col-lg-4">
+                    <aside class="animated fadeInRight">
+                        <!-- 作者信息 -->
+                        <div class="sidebar-widget">
+                            <h4 class="widget-title">关于作者</h4>
+                            <div class="author-info text-center">
+                                <img src="{% static 'images/team_img1.jpg' %}" alt="作者头像" class="rounded-circle mb-3" width="80">
+                                <h5>{{ blog.author }}</h5>
+                                <p class="text-muted">{{ blog.author_bio|default:"专业的内容创作者，致力于分享有价值的知识和见解。" }}</p>
+                            </div>
+                        </div>
+                        
+                        <!-- 相关文章 -->
+                        <div class="sidebar-widget">
+                            <h4 class="widget-title">相关文章</h4>
+                            {% for related_blog in related_blogs %}
+                            <div class="related-post">
+                                <h6><a href="/blog/{{ related_blog.id }}" class="text-dark">{{ related_blog.title }}</a></h6>
+                                <small class="text-muted">{{ related_blog.published_date|date:"m月d日" }}</small>
+                            </div>
+                            {% empty %}
+                            <p class="text-muted">暂无相关文章</p>
+                            {% endfor %}
+                        </div>
+                        
+                        <!-- 热门标签 -->
+                        <div class="sidebar-widget">
+                            <h4 class="widget-title">热门标签</h4>
+                            <div class="tag-cloud">
+                                <span class="badge badge-light p-2 mr-2 mb-2 hvr-grow">技术</span>
+                                <span class="badge badge-light p-2 mr-2 mb-2 hvr-grow">设计</span>
+                                <span class="badge badge-light p-2 mr-2 mb-2 hvr-grow">开发</span>
+                                <span class="badge badge-light p-2 mr-2 mb-2 hvr-grow">创新</span>
+                                <span class="badge badge-light p-2 mr-2 mb-2 hvr-grow">数字化</span>
+                                <span class="badge badge-light p-2 mr-2 mb-2 hvr-grow">未来</span>
+                            </div>
+                        </div>
+                        
+                        <!-- 订阅 -->
+                        <div class="sidebar-widget">
+                            <h4 class="widget-title">订阅更新</h4>
+                            <p class="text-muted">订阅我们的博客，获取最新文章推送。</p>
+                            <form>
+                                <div class="form-group">
+                                    <input type="email" class="form-control" placeholder="输入您的邮箱">
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-block hvr-grow">订阅</button>
+                            </form>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 评论区域 -->
+    <section class="comment-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="comment-form animated fadeInUp">
+                        <h3 class="text-center mb-4">发表评论</h3>
+                        <form>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <input type="text" class="form-control" placeholder="您的姓名" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <input type="email" class="form-control" placeholder="您的邮箱" required>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <textarea class="form-control" rows="6" placeholder="写下您的评论..." required></textarea>
+                            </div>
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-primary hvr-grow">发布评论</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 浮动按钮 -->
+    <div class="floating-elements">
+        <a href="#" class="floating-btn hvr-grow" id="back-to-top" title="返回顶部">
+            <i class="icofont-arrow-up"></i>
+        </a>
+        <a href="#" class="floating-btn hvr-grow" title="分享">
+            <i class="icofont-share"></i>
+        </a>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="{% static 'js/jquery-3.1.0.min.js' %}"></script>
+    <script src="{% static 'js/bootstrap.min.js' %}"></script>
+    <script src="{% static 'js/owl.carousel.min.js' %}"></script>
+    
+    <script>
+        $(document).ready(function() {
+            // 页面加载动画
+            setTimeout(function() {
+                $('#page-loader').fadeOut('slow');
+                $('body').addClass('loaded');
+            }, 1000);
+            
+            // 返回顶部按钮
+            $('#back-to-top').click(function(e) {
+                e.preventDefault();
+                $('html, body').animate({scrollTop: 0}, 800);
+            });
+            
+            // 滚动时显示/隐藏返回顶部按钮
+            $(window).scroll(function() {
+                if ($(this).scrollTop() > 100) {
+                    $('.floating-elements').fadeIn();
+                } else {
+                    $('.floating-elements').fadeOut();
+                }
+            });
+            
+            // 平滑滚动
+            $('a[href^="#"]').on('click', function(event) {
+                var target = $(this.getAttribute('href'));
+                if (target.length) {
+                    event.preventDefault();
+                    $('html, body').stop().animate({
+                        scrollTop: target.offset().top - 80
+                    }, 1000);
+                }
+            });
+            
+            // 动画触发
+            $(window).scroll(function() {
+                $('.animated').each(function() {
+                    var elementTop = $(this).offset().top;
+                    var elementBottom = elementTop + $(this).outerHeight();
+                    var viewportTop = $(window).scrollTop();
+                    var viewportBottom = viewportTop + $(window).height();
+                    
+                    if (elementBottom > viewportTop && elementTop < viewportBottom) {
+                        $(this).addClass('fadeInUp');
+                    }
+                });
+            });
+            
+            // 表单动画
+            $('.form-control').focus(function() {
+                $(this).addClass('animated pulse');
+            }).blur(function() {
+                $(this).removeClass('animated pulse');
+            });
+        });
+    </script>
+</body>
+</html>
